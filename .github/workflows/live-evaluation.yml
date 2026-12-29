@@ -1,0 +1,47 @@
+name: Live OpenAI evaluation
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: OpenAI structured-output model available to your account
+        required: true
+        type: string
+        default: gpt-6-luna
+      input_rate:
+        description: USD per million input tokens (confirm current model rate)
+        required: true
+        type: string
+        default: '0.10'
+      output_rate:
+        description: USD per million output tokens (confirm current model rate)
+        required: true
+        type: string
+        default: '0.50'
+permissions:
+  contents: read
+jobs:
+  evaluation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Live comparison and demo
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ inputs.model }}
+          INPUT_RATE: ${{ inputs.input_rate }}
+          OUTPUT_RATE: ${{ inputs.output_rate }}
+        run: |
+          python -m evaluation.run --input-usd-per-million "$INPUT_RATE" --output-usd-per-million "$OUTPUT_RATE"
+          python demo.py > reports/demo-output.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-evaluation
+          path: reports/
+          retention-days: 7
+          if-no-files-found: error
