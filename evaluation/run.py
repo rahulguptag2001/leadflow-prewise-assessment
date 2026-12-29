@@ -71,7 +71,10 @@ def run_variant(model,version,input_rate,output_rate):
             event=(normalize_instagram if case["source"]=="instagram" else normalize_website)(case["payload"])
             actual=flow.process(event)
             if case["id"]=="H01" and actual.get("model")=="policy":
-                raise RuntimeError("Initial live model extraction failed. Check API key, model access, structured output support and available credits; no evaluation report was generated.")
+                with crm._connect() as conn:
+                    failure=conn.execute("SELECT failure FROM error_queue WHERE stage='qualification'").fetchone()
+                safe_reason=failure["failure"] if failure else "unknown"
+                raise RuntimeError(f"Initial live model extraction failed: {safe_reason}. No evaluation report was generated.")
             fields=actual.get("fields",{})
             checks={k:(fields.get(k) is None if expected is None else expected.casefold() in str(fields.get(k) or "").casefold())
                     for k,expected in case["expected_fields"].items()}

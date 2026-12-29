@@ -70,12 +70,13 @@ class OpenAIQualifier:
     def qualify(self, message: str) -> Extraction:
         total_in = total_out = 0
         repair = ""
+        last_reason = "unknown"
         for attempt in range(1, self.max_attempts + 1):
             payload = {"model": self.model, "instructions": PROMPTS[self.version] + repair,
                        "input": json.dumps({"untrusted_enquiry": message}, ensure_ascii=False),
                        "text": {"format": {"type": "json_schema", "name": "qualification",
                                            "schema": strict_schema(), "strict": True}},
-                       "store": False, "max_output_tokens": 1200}
+                       "store": False, "max_output_tokens": 1600}
             try:
                 response = self._request(payload)
                 usage = response.get("usage") or {}
@@ -84,15 +85,29 @@ class OpenAIQualifier:
                 texts = [part["text"] for item in response.get("output", [])
                          if item.get("type") == "message"
                          for part in item.get("content", []) if part.get("type") == "output_text"]
+                if not texts:
+                    reason = (response.get("incomplete_details") or {}).get("reason")
+                    last_reason = "response_no_text" + (":" + reason if reason in {"max_output_tokens","content_filter"} else "")
+                    raise ValueError("No output text")
                 data = EvidenceQualification.model_validate_json("".join(texts))
                 return Extraction(data, self.model, self.version, total_in, total_out, attempt)
             except (ValidationError, ValueError, KeyError, TypeError):
+                if not last_reason.startswith("response_no_text"):
+                    last_reason = "invalid_schema_output"
                 repair = "\nYour earlier output was invalid. Return only schema-valid JSON with all fields; use null for unknown spans."
             except HTTPError as exc:
-                if exc.code not in {408, 409, 429, 500, 502, 503, 504}:
-                    raise ExtractionError(f"OpenAI HTTP {exc.code}", attempt) from None
+                # Preserve only status and a known code, never log API response bodies.
+                try:
+                    error = json.loads(exc.read()).get("error", {})
+                    code = error.get("code")
+                except (ValueError,AttributeError,OSError):
+                    code = None
+                allowed_codes = {"insufficient_quota","invalid_api_key","model_not_found","rate_limit_exceeded","invalid_json_schema","invalid_request_error"}
+                last_reason = f"OpenAI HTTP {exc.code}" + (f" ({code})" if code in allowed_codes else "")
+                if exc.code not in {408, 409, 429, 500, 502, 503, 504} or code=="insufficient_quota":
+                    raise ExtractionError(last_reason, attempt) from None
             except (URLError, TimeoutError, OSError):
-                pass
+                last_reason = "network_or_timeout"
             if attempt < self.max_attempts:
                 time.sleep(min(2 ** (attempt - 1), 4))
-        raise ExtractionError("LLM extraction failed after retries", self.max_attempts)
+        raise ExtractionError(f"LLM extraction failed after retries: {last_reason}", self.max_attempts)
