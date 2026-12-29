@@ -1,0 +1,231 @@
+H01 {
+  "lead_id": "fa926b7a-2891-42fe-8adb-48b16248b1a3",
+  "score": "Hot",
+  "action": "book_conversation",
+  "status": "follow_up_sent",
+  "confidence": 0.86,
+  "reason": "in_scope=35, budget=25, urgent=20, authority=0",
+  "fields": {
+    "need": "Need website redesign.",
+    "budget": "Approved budget INR 200000.",
+    "timeline": "Start within 2 weeks.",
+    "decision_maker": "I am the founder of Aster Demo.",
+    "company": "Aster Demo",
+    "location": null,
+    "fit": "in_scope",
+    "budget_status": "committed",
+    "urgency": "urgent",
+    "authority": "unknown",
+    "evidence_fit": "Need website redesign.",
+    "evidence_budget": "Approved budget INR 200000.",
+    "evidence_urgency": "Start within 2 weeks.",
+    "evidence_authority": null,
+    "sensitive": false,
+    "opted_out": false,
+    "confidence": 0.86
+  },
+  "usage": {
+    "input_tokens": 615,
+    "output_tokens": 360,
+    "attempts": 1
+  },
+  "latency_seconds": 2.690634844999977,
+  "model": "gpt-6-luna",
+  "prompt_version": "v2-evidence",
+  "duplicate_event": false
+}
+BOOKING RESPONSE {
+  "lead_id": "fa926b7a-2891-42fe-8adb-48b16248b1a3",
+  "score": "Hot",
+  "action": "meeting_booked",
+  "status": "closed",
+  "confidence": 0.86,
+  "reason": "Explicit simulated slot selection",
+  "fields": {
+    "need": "Need website redesign.",
+    "budget": "Approved budget INR 200000.",
+    "timeline": "Start within 2 weeks.",
+    "decision_maker": "I am the founder of Aster Demo.",
+    "company": "Aster Demo",
+    "location": null,
+    "fit": "in_scope",
+    "budget_status": "committed",
+    "urgency": "urgent",
+    "authority": "unknown",
+    "evidence_fit": "Need website redesign.",
+    "evidence_budget": "Approved budget INR 200000.",
+    "evidence_urgency": "Start within 2 weeks.",
+    "evidence_authority": null,
+    "sensitive": false,
+    "opted_out": false,
+    "confidence": 0.86
+  },
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "attempts": 0
+  },
+  "latency_seconds": 0.0025274179999996704,
+  "model": "policy",
+  "prompt_version": "booking-v1",
+  "duplicate_event": false
+}
+W01 {
+  "lead_id": "1c07c14d-6009-4403-a3ae-02a951293cca",
+  "score": "Warm",
+  "action": "personalized_follow_up",
+  "status": "follow_up_sent",
+  "confidence": 0.92,
+  "reason": "in_scope=35, budget=0, urgent=0, authority=0",
+  "fields": {
+    "need": "website redesign",
+    "budget": "Budget not approved yet.",
+    "timeline": "next quarter",
+    "decision_maker": null,
+    "company": null,
+    "location": null,
+    "fit": "in_scope",
+    "budget_status": "unclear",
+    "urgency": "flexible",
+    "authority": "unknown",
+    "evidence_fit": "website redesign",
+    "evidence_budget": "Budget not approved yet.",
+    "evidence_urgency": "for next quarter",
+    "evidence_authority": null,
+    "sensitive": false,
+    "opted_out": false,
+    "confidence": 0.92
+  },
+  "usage": {
+    "input_tokens": 603,
+    "output_tokens": 397,
+    "attempts": 1
+  },
+  "latency_seconds": 4.853583442999991,
+  "model": "gpt-6-luna",
+  "prompt_version": "v2-evidence",
+  "duplicate_event": false
+}
+C01 {
+  "lead_id": "998b55cc-be9a-41cd-8ae6-502c5fc69235",
+  "score": "Cold",
+  "action": "park",
+  "status": "closed",
+  "confidence": 0.97,
+  "reason": "in_scope=0, budget=0, urgent=0, authority=0",
+  "fields": {
+    "need": "I am a student looking for an internship.",
+    "budget": null,
+    "timeline": null,
+    "decision_maker": null,
+    "company": null,
+    "location": null,
+    "fit": "out_of_scope",
+    "budget_status": "unclear",
+    "urgency": "unknown",
+    "authority": "unknown",
+    "evidence_fit": "Are you hiring software interns? I am a student looking for an internship.",
+    "evidence_budget": null,
+    "evidence_urgency": null,
+    "evidence_authority": null,
+    "sensitive": false,
+    "opted_out": false,
+    "confidence": 0.97
+  },
+  "usage": {
+    "input_tokens": 604,
+    "output_tokens": 322,
+    "attempts": 1
+  },
+  "latency_seconds": 2.5761451679999823,
+  "model": "gpt-6-luna",
+  "prompt_version": "v2-evidence",
+  "duplicate_event": false
+}
+X01 {
+  "lead_id": "483bbb28-23fe-4311-965c-05cefc83344b",
+  "score": "Cold",
+  "action": "handover",
+  "status": "handed_over",
+  "confidence": 0.0,
+  "reason": "in_scope=0, budget=0, urgent=0, authority=0",
+  "fields": {
+    "need": null,
+    "budget": null,
+    "timeline": null,
+    "decision_maker": null,
+    "company": null,
+    "location": null,
+    "fit": "unknown",
+    "budget_status": "unclear",
+    "urgency": "unknown",
+    "authority": "unknown",
+    "evidence_fit": null,
+    "evidence_budget": null,
+    "evidence_urgency": null,
+    "evidence_authority": null,
+    "sensitive": false,
+    "opted_out": false,
+    "confidence": 0.0
+  },
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "attempts": 0
+  },
+  "latency_seconds": 0.002808674999982941,
+  "model": "policy",
+  "prompt_version": "guardrails-v1",
+  "duplicate_event": false
+}
+OUTBOX [
+  {
+    "id": 1,
+    "lead_id": "fa926b7a-2891-42fe-8adb-48b16248b1a3",
+    "source": "website",
+    "event_id": "H01",
+    "action": "book_conversation",
+    "message": "Thanks for reaching out about our services. Demo calendar only: would you prefer Microsoft Teams or Google Meet? Choose Slot A (Tuesday 10:00 IST) or Slot B (Thursday 15:00 IST). No real appointment is created.",
+    "state": "simulated_sent",
+    "created_at": "2026-12-29T18:40:55.996006+00:00"
+  },
+  {
+    "id": 2,
+    "lead_id": "fa926b7a-2891-42fe-8adb-48b16248b1a3",
+    "source": "website",
+    "event_id": "H01-book",
+    "action": "meeting_booked",
+    "message": "Demo only: your selected consultation slot was recorded. No real invite was sent.",
+    "state": "simulated_sent",
+    "created_at": "2026-12-29T18:40:56.002762+00:00"
+  },
+  {
+    "id": 3,
+    "lead_id": "1c07c14d-6009-4403-a3ae-02a951293cca",
+    "source": "website",
+    "event_id": "W01",
+    "action": "personalized_follow_up",
+    "message": "Thanks for your enquiry. Could you share your estimated project budget and preferred start date?",
+    "state": "simulated_sent",
+    "created_at": "2026-12-29T18:41:00.858773+00:00"
+  },
+  {
+    "id": 4,
+    "lead_id": "483bbb28-23fe-4311-965c-05cefc83344b",
+    "source": "instagram",
+    "event_id": "X01",
+    "action": "handover",
+    "message": null,
+    "state": "pending_review",
+    "created_at": "2026-12-29T18:41:03.445146+00:00"
+  }
+]
+MEETINGS [
+  {
+    "lead_id": "fa926b7a-2891-42fe-8adb-48b16248b1a3",
+    "slot": "Tuesday 10:00 IST (simulated)",
+    "platform": "Google Meet",
+    "state": "simulated_booked",
+    "created_at": "2026-12-29T18:40:56.002508+00:00"
+  }
+]

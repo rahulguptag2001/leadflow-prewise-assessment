@@ -75,16 +75,18 @@ evaluation artifacts only after you run the model. Review the misclassified
 cases, update the failure analysis/reflection with actual results, and
 defend the chosen prompt. Unit tests use clearly labeled fake model
 responses to exercise behavior without an API key. No live model evaluation
-is claimed from offline fixture tests.
+is claimed from offline fixture tests. The completed live run is separately
+recorded in [reports/report.md](reports/report.md), [results.json](reports/results.json),
+and [demo-output.txt](reports/demo-output.txt).
 
 ## Deliverables
 
 - Source, setup and architecture: this README and [architecture diagram](docs/ARCHITECTURE.md).
 - Versioned prompts and schema: [prompt pack](docs/PROMPT_PACK.md).
 - Signals and weights: [scoring rubric](docs/SCORING_RUBRIC.md).
-- Evaluation: labeled JSON, repeatable runner and report generator under evaluation/.
+- Evaluation: labeled JSON, [live report](reports/report.md), [results](reports/results.json), and repeatable runner under evaluation/.
 - Product requirements: [mini PRD](docs/PRD.md).
-- Demo video: [recording outline](docs/DEMO_SCRIPT.md); record the actual run yourself.
+- Demo video: [captioned live execution walkthrough](LeadFlow_Demo.mp4), derived from the actual recorded outputs; [recording outline](docs/DEMO_SCRIPT.md).
 - [Reflection](docs/REFLECTION.md), complete with your observed results.
 
 ## Assumptions and limitations
@@ -103,8 +105,9 @@ production delivery/availability are outside this simulator.
 
 ChatGPT assisted with reviewing the assignment, drafting the architecture,
 code, tests, synthetic evaluation cases, and documentation. Rahul must run
-and review the code himself, check actual OpenAI outputs, make any changes
+and review the code himself, check actual OpenAI outputs and generated demo, make any changes
 needed, disclose further assistance, and be ready to explain all design
-decisions. Do not present these drafts or fixture tests as a completed live
-evaluation. Before submitting, confirm the application is your own reviewed
-work, test before deployment, complete the video and commit history.
+decisions. ChatGPT also assisted in running the live evaluation via GitHub Actions,
+analyzing measured failures, and rendering the captioned demo from actual
+execution traces. Before submitting, Rahul must review the work and be
+ready to defend the choices; fixture tests are separate from the live results.

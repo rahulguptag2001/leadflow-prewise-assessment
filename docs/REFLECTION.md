@@ -1,4 +1,4 @@
-# Reflection — draft to review after running live evaluation
+# Reflection — live evaluation
 
 The prototype prioritizes predictable control flow over autonomous tool
 execution. An LLM extracts natural-language facts while conventional code
@@ -15,11 +15,16 @@ a matching identifier. Evidence-span validation reduces invented data
 but does not guarantee semantic correctness. More ambiguous examples and
 multi-turn context evaluation are needed.
 
-Cost and latency depend on the selected model and retries. Run the live
-evaluation, document actual numbers from reports, compare prompt variants,
-review failure cases and explicitly justify the final choice before
-submitting. Never invent metrics or claim that unit test fixtures were
-OpenAI outputs.
+The live GPT-6 Luna comparison processed 30 events per prompt, with 28
+independent classifications. Both variants achieved 100% classification
+and Hot recall on this synthetic set; baseline routing was 100%, v2 96.7%.
+Baseline field-extraction was 95%, v2 97.5%. Baseline averaged 1.94 seconds
+and an estimated $0.000152 per event; v2 averaged 2.25 seconds and $0.000186.
+Baseline is the proposed API default because avoiding unwanted outbound
+contacts is more important than this small gain in extraction. The
+four-case demonstration uses v2 and shows the real pipeline and simulated
+booking. These limited synthetic scores will not generalize automatically.
+See [the actual report](../reports/report.md) for failure cases.
 
 Next: evaluate against independently labeled business leads, calibrate
 confidence and thresholds, add durable retry/backoff for real providers,

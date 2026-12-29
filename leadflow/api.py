@@ -18,7 +18,7 @@ def create_app(workflow:Workflow|None=None)->FastAPI:
         if not model:
             raise ValueError("Set OPENAI_MODEL to a model available to your account")
         workflow=Workflow(CRM(os.getenv("LEADFLOW_DB","leadflow.sqlite")),
-                          OpenAIQualifier(model,os.getenv("PROMPT_VERSION","v2-evidence")))
+                          OpenAIQualifier(model,os.getenv("PROMPT_VERSION","v1-baseline")))
     app=FastAPI(title="LeadFlow synthetic webhook demo")
     @app.get("/health")
     def health():
